@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2 Brothers Mobile Home Leveling</title>
+<meta name="description" content="2 Brothers Mobile Home Leveling LLC. Family-owned mobile home leveling, pier work, tie-downs, skirting and repairs. Based in Royse City, Texas. Free estimates, licensed and insured, open 24/7.">
+<style>
+/* VOICE  classic, family-run trade business: plain, warm, trustworthy
+   IDEA   an early-2000s small-business website: boxed page, tab bar, title bars
+   PICTURE one simple line drawing of a home sitting level on its piers
+   COLOUR black, white, brand yellow and gold (change them in :root)
+   TYPE   Georgia for headings + Verdana for text (classic web-safe fonts)
+   LAYOUT centered boxed page, tab nav, stacked sections, one column on phones */
+
+/* ===== BRAND COLORS: change these to restyle the whole site ===== */
+:root{
+  --black:#141414;
+  --yellow:#F5C518;
+  --yellow2:#D9A520;
+  --gold:#A87A1F;
+  --paper:#FFFFFF;
+  --cream:#F6F3EA;
+  --ink:#1B1B1B;
+  --muted:#4F4B45;
+  --line:#CFC8B8;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;color:var(--ink);font:15px/1.6 Verdana,Tahoma,Geneva,sans-serif;overflow-x:clip;background:#2A2A2A repeating-linear-gradient(45deg,#2A2A2A 0 6px,#262626 6px 12px)}
+.site{max-width:1000px;margin:20px auto;background:var(--paper);border:1px solid #000;box-shadow:0 0 12px rgba(0,0,0,.6)}
+img,svg{max-width:100%}
+a{color:#7A5A12}
+a:hover{color:#000}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(26px,4vw,34px)}
+h2{font-size:22px;background:linear-gradient(#FFD84D,var(--yellow) 45%,var(--yellow2));color:#111;border:1px solid #8C6A14;border-radius:4px 4px 0 0;padding:6px 14px;text-shadow:0 1px 0 rgba(255,255,255,.5);margin-bottom:18px}
+.dark h2{border-color:#000}
+h3{font-size:17px;color:#111}
+p{margin:0 0 1em}
+.wrap{max-width:none}
+.band{padding:26px clamp(14px,3vw,28px);border-top:1px solid var(--line)}
+.cream{background:var(--cream)}
+.dark{background:#1E1E1E;color:#EDE8DC}
+.dark h3{color:var(--yellow)}
+.lead{font-size:15px;color:var(--muted)}
+.dark .lead{color:#D6D0C2}
+.sec-head{margin-bottom:18px}
+.rule{display:none}
+.note{font-size:13px;color:#7A746A;font-style:italic}
+.dark .note{color:#A9A295}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 18px;border-radius:4px;font:bold 15px Verdana,Tahoma,sans-serif;text-decoration:none;border:1px solid #6E5410;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 2px rgba(0,0,0,.4)}
+.btn-y{background:linear-gradient(#FFE27A,var(--yellow) 50%,var(--yellow2));color:#111}
+.btn-y:hover{background:linear-gradient(#FFEC9E,#FFD43B 50%,#E5B12E);color:#000}
+.btn-o{background:linear-gradient(#4A4A4A,#262626);color:#fff;border-color:#000;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 1px 2px rgba(0,0,0,.4)}
+.btn-o:hover{background:linear-gradient(#5A5A5A,#333);color:var(--yellow)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px dotted #000;outline-offset:2px}
+.btn:disabled{opacity:.6;cursor:wait}
+
+/* ===== Masthead + tab nav ===== */
+.topbar{background:#000;color:#D6D0C2;font-size:13px;text-align:right;padding:5px 16px;border-bottom:1px solid #333}
+.topbar a{color:var(--yellow);white-space:nowrap;font-weight:bold}
+.mast{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:16px clamp(14px,3vw,24px);background:linear-gradient(#3A3A3A,#141414);color:#fff;border-bottom:3px solid var(--yellow)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.brand b{display:block;font-family:Georgia,serif;font-size:26px;line-height:1.1;text-shadow:1px 1px 0 #000}
+.brand small{display:block;font-size:13px;color:var(--yellow)}
+.mast-call{text-align:right;font-size:13px;color:#D6D0C2}
+.mast-call a{display:block;font:bold 24px Georgia,serif;color:var(--yellow);text-decoration:none;white-space:nowrap}
+header{position:sticky;top:0;z-index:50;background:linear-gradient(#2E2E2E,#111);border-bottom:4px solid var(--yellow)}
+.nav{position:relative;display:flex;align-items:flex-end;padding:8px 10px 0}
+.links{display:flex;flex-wrap:wrap;gap:3px;list-style:none;margin:0;padding:0}
+.links a{display:block;padding:8px 14px;text-decoration:none;font-weight:bold;font-size:14px;color:#EEE;background:linear-gradient(#5A5A5A,#333);border:1px solid #000;border-bottom:0;border-radius:6px 6px 0 0}
+.links a:hover{color:var(--yellow);background:linear-gradient(#6A6A6A,#3E3E3E)}
+.links a.on{color:#111;background:linear-gradient(#FFE27A,var(--yellow))}
+.menu-btn{display:none;align-items:center;gap:8px;background:linear-gradient(#5A5A5A,#333);border:1px solid #000;color:#fff;border-radius:4px;padding:0 14px;height:44px;margin-bottom:8px;font:bold 14px Verdana,sans-serif;cursor:pointer}
+@media(max-width:760px){
+  .nav{padding:8px 10px 0}
+  .menu-btn{display:flex}
+  .links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:#1A1A1A;border-bottom:4px solid var(--yellow)}
+  .links.open{display:flex}
+  .links a{border-radius:0;border:0;border-top:1px solid #333;padding:13px 16px;background:none}
+  .mast-call{text-align:left}
+}
+
+/* ===== Hero ===== */
+.hero{background:linear-gradient(#262626,#0E0E0E);color:#fff;padding:28px clamp(14px,3vw,28px) 0;border-bottom:1px solid #000}
+.hero-grid{text-align:center}
+.hero h1{color:#fff;text-shadow:1px 1px 0 #000;max-width:26ch;margin-inline:auto}
+.hero .lead{max-width:60ch;margin-inline:auto;color:#D9D3C7}
+.hero-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.hero-art{max-width:760px;margin:18px auto 0}
+.hero-art svg{display:block;width:100%;height:auto}
+.trust{background:linear-gradient(#FFE27A,var(--yellow) 50%,var(--yellow2));color:#111;border-bottom:1px solid #8C6A14}
+.trust ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:0;padding:0}
+.trust li{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 8px;font-weight:bold;font-size:14px;text-align:center}
+.trust li+li{border-left:1px solid rgba(0,0,0,.25)}
+.trust svg{flex:none}
+@media(max-width:700px){.trust ul{grid-template-columns:repeat(2,minmax(0,1fr))}.trust li:nth-child(3){border-left:0}.trust li:nth-child(n+3){border-top:1px solid rgba(0,0,0,.25)}}
+
+/* ===== Boxes (services, who, reviews) ===== */
+.svc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:600px){.svc-grid{grid-template-columns:minmax(0,1fr)}}
+.svc,.who>div,.rev{background:#fff;border:1px solid var(--line);box-shadow:2px 2px 0 #E6E0D2;padding:14px}
+.svc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start}
+.svc .ic{grid-row:span 2;width:46px;height:46px;border:1px solid #000;border-radius:4px;background:linear-gradient(#3A3A3A,#111);color:var(--yellow);display:grid;place-items:center}
+.svc h3{margin:2px 0 0;font-size:16px}
+.svc p{margin:0;font-size:14px;color:var(--muted)}
+
+/* ===== Family ===== */
+.fam-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:24px;align-items:start}
+.photo{aspect-ratio:1/1;background:#2C2A26;border:4px double #6B6458;display:grid;place-items:center;text-align:center;color:#B9B1A2;padding:16px;font-size:13px}
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.value{border:1px solid #444;background:#262626;padding:14px}
+.value h3{font-size:16px}
+.value p{color:#D6D0C2;margin:0;font-size:14px}
+blockquote{margin:16px 0 0;padding:14px 18px;border:1px dashed var(--yellow);background:#262626;font:italic 20px/1.4 Georgia,serif;color:var(--yellow);text-align:center}
+@media(max-width:760px){.fam-grid{grid-template-columns:minmax(0,1fr)}.photo{aspect-ratio:4/3}.values{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== Signs + process ===== */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.checks{list-style:none;padding:0;margin:0}
+.checks li{display:flex;gap:10px;padding:8px 0;border-bottom:1px dotted var(--line);font-size:14px}
+.checks li::before{content:"\25B8";color:var(--gold);flex:none}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{position:relative;padding:0 0 14px 46px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border:1px solid #000;border-radius:50%;background:linear-gradient(#FFE27A,var(--yellow2));color:#111;display:grid;place-items:center;font:bold 16px Georgia,serif}
+.steps h3{margin:4px 0 .2em;font-size:16px}
+.steps p{margin:0;color:var(--muted);font-size:14px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== Who we serve ===== */
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.who p{color:var(--muted);margin:0;font-size:14px}
+@media(max-width:760px){.who{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== Service area ===== */
+.area-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:start}
+.area-grid h2{grid-column:1/-1;margin-bottom:0}
+.fig{position:relative;min-height:400px;background:#fff;border:1px solid var(--line);box-shadow:2px 2px 0 #E6E0D2}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:bold 13px Verdana,Tahoma,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.states{list-style:square;padding-left:20px;margin:0 0 14px}
+@media(max-width:760px){.area-grid{grid-template-columns:minmax(0,1fr)}.fig{min-height:340px}}
+
+/* ===== Reviews ===== */
+.rev-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rev{display:flex;flex-direction:column}
+.stars{color:var(--gold);font-size:18px;letter-spacing:2px;margin-bottom:6px}
+.rev p{font:italic 15px/1.5 Georgia,serif;color:var(--muted);flex:1}
+.rev b{font-size:13px}
+@media(max-width:760px){.rev-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== FAQ ===== */
+.faq{border:1px solid var(--line);background:#fff}
+.faq details+details{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center;padding:12px 14px;font-weight:bold;font-size:15px;min-height:44px}
+.faq summary:hover{background:#FFF8DC}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"+";flex:none;width:20px;height:20px;border:1px solid #8C6A14;background:var(--yellow);display:grid;place-items:center;font-size:14px;line-height:1}
+.faq details[open] summary::before{content:"\2212"}
+.faq details p{color:var(--muted);margin:0;padding:0 14px 14px 44px;font-size:14px}
+
+/* ===== Contact ===== */
+.contact-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px}
+.contact-grid>h2{grid-column:1/-1;margin-bottom:0}
+.info{border:1px solid #444;background:#262626;padding:16px}
+.info dl{margin:12px 0 0}
+.info dt{font-size:13px;color:#A9A295;margin-top:12px}
+.info dd{margin:2px 0 0;font-weight:bold}
+.bigphone{font:bold clamp(26px,3.4vw,32px) Georgia,serif;color:var(--yellow);text-decoration:none;white-space:nowrap}
+form{background:#F6F3EA;color:var(--ink);border:1px solid #000;padding:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:bold;font-size:13px;margin-bottom:4px}
+label .req{color:#B3261E}
+input,select,textarea{width:100%;font:16px/1.4 Verdana,Tahoma,sans-serif;padding:9px;border:1px solid #8A8478;border-top-color:#5A554C;background:#fff;color:var(--ink);min-height:44px;box-shadow:inset 1px 1px 2px rgba(0,0,0,.12)}
+textarea{min-height:110px;resize:vertical}
+.radios{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:0;border:0}
+.radios legend{font-weight:bold;font-size:13px;margin-bottom:2px;padding:0}
+.radios label{display:flex;align-items:center;gap:6px;font-weight:normal;font-size:15px;margin:0;min-height:44px}
+.radios input{width:18px;height:18px;min-height:0;box-shadow:none;accent-color:#111}
+.hp{position:absolute;left:-9999px}
+.status{grid-column:1/-1;padding:10px 12px;border:1px solid;font-weight:bold;font-size:14px;display:none}
+.status.show{display:block}
+.status.ok{background:#EAF5EA;color:#1D5B22}
+.status.warn{background:#FFF6D6;color:#6A4D00}
+.status.err{background:#FDECEA;color:#8A1C14}
+@media(max-width:760px){.contact-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== Footer ===== */
+footer{background:linear-gradient(#1E1E1E,#000);color:#BDB6A8;padding:24px clamp(14px,3vw,28px);font-size:13px;border-top:4px solid var(--yellow)}
+.foot{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:24px}
+.foot h3{color:var(--yellow);font-size:15px}
+.foot ul{list-style:none;padding:0;margin:0}
+.foot li{padding:2px 0}
+.foot a{color:#E6E0D2;text-decoration:none}
+.foot a:hover{color:var(--yellow);text-decoration:underline}
+.copy{margin-top:20px;padding-top:12px;border-top:1px solid #333;text-align:center}
+@media(max-width:700px){.foot{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== Phones: edge to edge page + call bar ===== */
+.callbar{display:none}
+@media(max-width:760px){
+  .site{margin:0;border:0;box-shadow:none}
+  body{padding-bottom:68px}
+  .callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;gap:8px;padding:10px 12px;background:#111;border-top:3px solid var(--yellow)}
+  .callbar .btn{flex:1;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="site">
+
+<div class="topbar">Licensed &amp; insured &middot; Free estimates &middot; Open 24/7 &middot; <a href="tel:+19034404403">903-440-4403</a></div>
+
+<div class="mast">
+    <a class="brand" href="#home" aria-label="2 Brothers Mobile Home Leveling, home">
+      <!-- LOGO PLACEHOLDER: replace this <svg> with <img src="logo.png" alt="2 Brothers logo" width="48" height="48"> -->
+      <svg width="56" height="56" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="45" height="45" rx="6" fill="#141414" stroke="#B8862B" stroke-width="3"/>
+        <text x="24" y="28" text-anchor="middle" font-family="Zilla Slab,Georgia,serif" font-weight="700" font-size="19" fill="#F5C518">2B</text>
+        <rect x="10" y="34" width="28" height="6" rx="3" fill="none" stroke="#F5C518" stroke-width="1.5"/>
+        <circle cx="24" cy="37" r="1.8" fill="#F5C518"/>
+      </svg>
+      <span><b>2 Brothers</b><small>Mobile Home Leveling LLC</small></span>
+    </a>
+  <div class="mast-call">Call any time, 24 hours a day<a href="tel:+19034404403">903-440-4403</a></div>
+</div>
+<header>
+  <nav class="nav" aria-label="Main">
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks"><svg width="18" height="18" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 5h18M2 11h18M2 17h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Menu</button>
+    <ul class="links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#family">Our family</a></li>
+      <li><a href="#process">How it works</a></li>
+      <li><a href="#area">Service area</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div>
+      <h1>Mobile home leveling done right, by a family you can trust</h1>
+      <p class="lead">Re-leveling, pier work, tie-downs, skirting and repairs for homeowners, park owners and dealers. Based in Royse City, Texas, and serving a 500 mile radius.</p>
+      <div class="hero-btns">
+        <a class="btn btn-y" href="#contact">Get a free estimate</a>
+        <a class="btn btn-o" href="tel:+19034404403">Call 903-440-4403</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <!-- Simple line drawing: a home sitting level on its piers -->
+      <svg viewBox="0 0 900 260">
+        <g fill="none" stroke="#F2EFE8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+          <!-- home -->
+          <path d="M150 70 L750 70 L750 180 L150 180 Z"/>
+          <path d="M140 70 L760 70" stroke-width="4"/>
+          <rect x="200" y="100" width="70" height="44"/><path d="M235 100v44M200 122h70"/>
+          <rect x="320" y="100" width="70" height="44"/><path d="M355 100v44M320 122h70"/>
+          <rect x="470" y="96" width="44" height="84"/><circle cx="505" cy="140" r="2.5" fill="#F2EFE8"/>
+          <rect x="560" y="100" width="70" height="44"/><path d="M595 100v44M560 122h70"/>
+          <rect x="672" y="100" width="48" height="44"/>
+          <!-- steps -->
+          <path d="M455 180h74v12h-74zM445 192h94v12h-94zM435 204h114v12h-114z"/>
+          <!-- frame -->
+          <path d="M160 188h290M540 188h200" stroke="#B8862B" stroke-width="5"/>
+        </g>
+        <!-- piers -->
+        <g fill="none" stroke="#F2EFE8" stroke-width="2.5">
+          <defs><g id="pier"><rect x="-13" y="192" width="26" height="12"/><rect x="-13" y="204" width="26" height="12"/><rect x="-18" y="216" width="36" height="6"/></g></defs>
+          <use href="#pier" x="190"/><use href="#pier" x="290"/><use href="#pier" x="390"/><use href="#pier" x="600"/><use href="#pier" x="700"/>
+        </g>
+        <!-- tie-down straps -->
+        <g stroke="#B8862B" stroke-width="2.5" stroke-linecap="round"><path d="M170 190 L130 222M730 190 L770 222"/></g>
+        <path d="M40 222 H860" stroke="#6B6458" stroke-width="2.5"/>
+        <!-- level -->
+        <g transform="translate(330 22)">
+          <rect width="240" height="30" rx="5" fill="#F5C518"/>
+          <rect x="90" y="7" width="60" height="16" rx="8" fill="#141414"/>
+          <path d="M107 7v16M133 7v16" stroke="#F5C518" stroke-width="1.5"/>
+          <circle cx="120" cy="15" r="5" fill="#B9E36A"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <ul>
+    <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Licensed &amp; insured</li>
+    <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5"/></svg>Free estimates</li>
+    <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Open 24/7</li>
+    <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>500 mile radius</li>
+  </ul>
+</div>
+
+<!-- ===== SERVICES ===== -->
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <hr class="rule">
+      <h2>Our services</h2>
+      <p class="lead">From a home that's settled a little to one that needs new piers and anchors, we handle the whole foundation and the finish work around it.</p>
+    </div>
+    <div class="svc-grid" id="svcGrid"></div>
+  </div>
+</section>
+
+<!-- ===== FAMILY ===== -->
+<section class="band dark" id="family">
+  <div class="wrap">
+    <div class="fam-grid">
+      <div>
+        <hr class="rule">
+        <h2>A family business, built to be passed down</h2>
+        <p class="lead">We're Jonathan and Spencer, two brothers who started 2 Brothers Mobile Home Leveling with one goal: build something honest that our kids and grandkids can be proud to carry on.</p>
+        <p>Every home we level and every customer we help is part of that legacy. We'd rather do a job right and earn a customer for life than cut a corner to save an hour. That's how our family was raised, and it's how we run this business.</p>
+        <p class="note">Sample story. Jonathan and Spencer can rewrite this in their own words.</p>
+        <blockquote>We treat your family the same way we treat our own.</blockquote>
+      </div>
+      <!-- PHOTO PLACEHOLDER: replace with <img src="brothers.jpg" alt="Jonathan and Spencer"> -->
+      <div class="photo">
+        <div>
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6l1.5-2h5L16 6"/></svg>
+          <p style="margin:8px 0 0">Photo of Jonathan and Spencer goes here</p>
+        </div>
+      </div>
+    </div>
+    <div class="values">
+      <div class="value"><h3>Family first</h3><p>Your home is where your family lives. We work like it's our own family sleeping under that roof.</p></div>
+      <div class="value"><h3>Built to last</h3><p>We do the work so it holds up for years, because a business meant for the next generation can't be built on shortcuts.</p></div>
+      <div class="value"><h3>Straight talk</h3><p>A free, honest estimate up front. We'll tell you what your home needs, and what it doesn't.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SIGNS + PROCESS ===== -->
+<section class="band cream" id="process">
+  <div class="wrap two">
+    <div>
+      <hr class="rule">
+      <h2>Signs your home may need leveling</h2>
+      <ul class="checks">
+        <li>Doors or windows that stick, swing open on their own, or won't latch</li>
+        <li>Cracks in walls or ceilings, especially at the corners of doors and windows</li>
+        <li>Floors that feel soft, bouncy or sloped</li>
+        <li>Gaps between walls, ceilings or trim</li>
+        <li>Skirting that's buckled, pulled loose or bowed</li>
+        <li>Cabinets or counters that look out of square</li>
+      </ul>
+    </div>
+    <div>
+      <hr class="rule">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><h3>Call or send a request</h3><p>Reach us any time, day or night, at 903-440-4403 or through the form below.</p></li>
+        <li><h3>Free on-site estimate</h3><p>We inspect the piers, frame, anchors and skirting and explain what we find in plain words.</p></li>
+        <li><h3>We do the work</h3><p>Leveling, pier repair, tie-downs or repairs, done carefully and cleaned up after.</p></li>
+        <li><h3>Final check</h3><p>We walk the home with you and check that it's level, secure and doors close the way they should.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHO WE SERVE ===== -->
+<section class="band" id="who">
+  <div class="wrap">
+    <div class="sec-head">
+      <hr class="rule">
+      <h2>Who we work with</h2>
+    </div>
+    <div class="who">
+      <div><h3>Homeowners</h3><p>Whether your home is new to you or you've lived in it for years, we'll get it level and secure so your family can rest easy.</p></div>
+      <div><h3>Park owners</h3><p>One crew for leveling, tie-downs and skirting across your community, with straightforward scheduling.</p></div>
+      <div><h3>Dealers</h3><p>Set-up support, re-leveling and inspections so homes are ready for buyers and move-in day.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICE AREA ===== -->
+<section class="band cream" id="area">
+  <div class="wrap area-grid">
+    <h2>Based in Royse City, serving 500 miles around</h2>
+    <div>
+      <p class="lead">We're home in Royse City, Texas, and we travel up to 500 miles to reach you.</p>
+      <ul class="states"><li>Texas</li><li>Oklahoma</li><li>Arkansas</li><li>Louisiana</li><li>Parts of nearby states</li></ul>
+      <p>Not sure if you're in range? Call 903-440-4403 and we'll tell you right away.</p>
+      <p class="note">Map distances are approximate.</p>
+    </div>
+    <div class="fig"><svg id="map" role="img" aria-label="Map of the 500 mile service radius around Royse City, Texas"></svg></div>
+  </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section class="band" id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <hr class="rule">
+      <h2>What our customers say</h2>
+      <p class="note">These are placeholders. Swap in real reviews from customers as they come in.</p>
+    </div>
+    <div class="rev-grid">
+      <div class="rev"><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Customer review goes here. A sentence or two about the job, the crew and how the home feels now.</p><b>Customer name &middot; Homeowner</b></div>
+      <div class="rev"><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Customer review goes here. Park owners often mention scheduling, communication and how many homes were done.</p><b>Customer name &middot; Park owner</b></div>
+      <div class="rev"><div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Customer review goes here. Dealers often mention set-up speed and homes being ready for buyers.</p><b>Customer name &middot; Dealer</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="band cream" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <hr class="rule">
+      <h2>Common questions</h2>
+    </div>
+    <div class="faq">
+      <details open><summary>Are estimates really free?</summary><p>Yes. We'll look at your home and give you an honest estimate at no cost.</p></details>
+      <details><summary>Are you licensed and insured?</summary><p>Yes, 2 Brothers Mobile Home Leveling LLC is licensed and insured.</p></details>
+      <details><summary>Are you really open 24/7?</summary><p>Yes. Call 903-440-4403 any time, day or night.</p></details>
+      <details><summary>How far will you travel?</summary><p>We're based in Royse City, Texas, and serve a 500 mile radius. Call and we'll confirm your location.</p></details>
+      <details><summary>Do you work with mobile home parks and dealers?</summary><p>Yes. We work with homeowners, park owners and dealers.</p></details>
+      <details><summary>How often should a mobile home be re-leveled?</summary><p>It depends on your soil, weather and how the home was set. Many homes need a check every few years, and sooner if you notice sticking doors, cracks or sloping floors.</p></details>
+      <details><summary>What is an Xi2 foundation system?</summary><p>It's a system of lateral and longitudinal braces that ties the home's frame to the ground, helping hold it steady against wind and movement. We can tell you if it's a good fit for your home.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="band dark" id="contact">
+  <div class="wrap contact-grid">
+    <h2>Get your free estimate</h2>
+    <div class="info">
+      <p class="lead">Tell us a little about your home and we'll get back to you fast. For anything urgent, call us now.</p>
+      <a class="bigphone" href="tel:+19034404403">903-440-4403</a>
+      <dl>
+        <dt>Hours</dt><dd>Open 24 hours, 7 days a week</dd>
+        <dt>Email</dt><dd id="emailText">Email coming soon</dd>
+        <dt>Based in</dt><dd>Royse City, Texas</dd>
+        <dt>Service area</dt><dd>500 mile radius</dd>
+      </dl>
+    </div>
+
+    <!-- FORMSPREE: set your form ID in the FORMSPREE constant in the script at the bottom of this file -->
+    <form id="estForm" method="POST" action="https://formspree.io/f/YOUR_FORM_ID" novalidate>
+      <div><label for="f-name">Name <span class="req">*</span></label><input id="f-name" name="name" required autocomplete="name" placeholder=" "></div>
+      <div><label for="f-phone">Phone <span class="req">*</span></label><input id="f-phone" name="phone" type="tel" required autocomplete="tel" placeholder=" "></div>
+      <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder=" "></div>
+      <div><label for="f-city">City or ZIP <span class="req">*</span></label><input id="f-city" name="city_zip" required placeholder=" "></div>
+      <fieldset class="radios full">
+        <legend>I am a</legend>
+        <label><input type="radio" name="customer_type" value="Homeowner" checked> Homeowner</label>
+        <label><input type="radio" name="customer_type" value="Park owner"> Park owner</label>
+        <label><input type="radio" name="customer_type" value="Dealer"> Dealer</label>
+      </fieldset>
+      <div class="full"><label for="f-service">Service needed</label><select id="f-service" name="service"></select></div>
+      <div class="full"><label for="f-msg">Tell us about your home</label><textarea id="f-msg" name="message" placeholder="Size of home, what you're noticing, best time to reach you"></textarea></div>
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="_subject" value="New estimate request from the website">
+      <div class="full"><button class="btn btn-y" type="submit" id="f-submit">Request my free estimate</button></div>
+      <div class="status" id="f-status" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <h3>2 Brothers Mobile Home Leveling LLC</h3>
+      <p>Family owned and operated by Jonathan and Spencer. Licensed and insured. Free estimates. Open 24/7.</p>
+      <p><a href="tel:+19034404403">903-440-4403</a><br><span id="emailFoot">Email coming soon</span><br>Royse City, Texas</p>
+    </div>
+    <div>
+      <h3>Services</h3>
+      <ul id="footSvc"></ul>
+    </div>
+    <div>
+      <h3>Quick links</h3>
+      <ul>
+        <li><a href="#family">Our family</a></li>
+        <li><a href="#process">How it works</a></li>
+        <li><a href="#area">Service area</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Free estimate</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="copy">&copy; <span id="yr">2026</span> 2 Brothers Mobile Home Leveling LLC. All rights reserved.</div>
+</footer>
+</div>
+
+<div class="callbar">
+  <a class="btn btn-y" href="tel:+19034404403">Call 903-440-4403</a>
+  <a class="btn btn-o" href="#contact">Free estimate</a>
+</div>
+
+<script>
+{
+  /* ===== EDIT HERE ===== */
+  // Paste your Formspree endpoint when it's ready, e.g. "https://formspree.io/f/abcdwxyz"
+  const FORMSPREE = "https://formspree.io/f/YOUR_FORM_ID";
+  // Put your Google Workspace email here when it's set up, e.g. "info@yourdomain.com"
+  const EMAIL = "";
+
+  // Services: add, remove or reorder. "icon" picks one of the ICONS below.
+  const SERVICES = [
+    {name:"Re-leveling", icon:"level", text:"Bring a settled home back to level so doors close, floors feel solid and walls stop cracking."},
+    {name:"Pier rebuilding", icon:"piers", text:"Replace cracked, leaning or sinking piers with solid new supports under the frame."},
+    {name:"Pier and beam", icon:"beam", text:"Repair and leveling for pier and beam foundations."},
+    {name:"Tie-downs", icon:"anchor", text:"New and replacement anchors and straps to keep your home secured to the ground."},
+    {name:"Xi2 foundation systems", icon:"brace", text:"Lateral and longitudinal bracing that helps hold the home steady against wind and movement."},
+    {name:"Skirting", icon:"skirt", text:"New skirting, repairs and replacement to close in and protect the underside of your home."},
+    {name:"Siding", icon:"siding", text:"Siding repair and replacement to keep the weather out and the home looking sharp."},
+    {name:"Inspections", icon:"inspect", text:"A thorough look at piers, frame, anchors and skirting, for buyers, sellers, parks and dealers."},
+    {name:"Remodels", icon:"hammer", text:"Updates and remodeling work inside and out."},
+    {name:"Flooring repair", icon:"floor", text:"Fix soft spots, sagging and damaged subfloor and flooring."}
+  ];
+
+  const ICONS = {
+    level:'<rect x="3" y="12" width="26" height="9" rx="2"/><rect x="12" y="14.5" width="8" height="4" rx="2"/><path d="M3 26h26"/>',
+    piers:'<rect x="9" y="5" width="14" height="6"/><rect x="9" y="11" width="14" height="6"/><rect x="9" y="17" width="14" height="6"/><path d="M6 27h20M6 23h20v4"/>',
+    beam:'<path d="M3 8h26M3 12h26M16 8v4"/><path d="M8 12v13M24 12v13M4 27h8M20 27h8"/>',
+    anchor:'<path d="M5 8h22"/><path d="M10 8l6 12M22 8l-6 12"/><path d="M16 20v8M13 28h6"/>',
+    brace:'<path d="M4 6h24"/><path d="M8 6l16 20M24 6L8 26"/><path d="M4 26h24"/>',
+    skirt:'<rect x="3" y="8" width="26" height="16"/><path d="M3 24l12-16M10 24l12-16M17 24l12-16M3 8l12 16M10 8l12 16M17 8l12 16"/>',
+    siding:'<rect x="4" y="5" width="24" height="22"/><path d="M4 10h24M4 15h24M4 20h24"/>',
+    inspect:'<circle cx="14" cy="14" r="8"/><path d="M20 20l7 7M10.5 14l2.5 2.5 4.5-5"/>',
+    hammer:'<path d="M6 10l6-6 6 4-3 3 12 12-3 3-12-12-3 3z"/>',
+    floor:'<rect x="3" y="6" width="26" height="20"/><path d="M3 13h26M3 20h26M11 6v7M21 13v7M13 20v6"/>'
+  };
+
+  const svcGrid = document.getElementById('svcGrid');
+  svcGrid.innerHTML = SERVICES.map(s =>
+    `<div class="svc"><div class="ic"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ICONS[s.icon]||ICONS.level}</svg></div><h3>${s.name}</h3><p>${s.text}</p></div>`
+  ).join('');
+  document.getElementById('footSvc').innerHTML = SERVICES.map(s => `<li><a href="#services">${s.name}</a></li>`).join('');
+  document.getElementById('f-service').innerHTML =
+    '<option value="">Choose a service</option>' + SERVICES.map(s => `<option>${s.name}</option>`).join('') + '<option>Not sure, need an inspection</option>';
+
+  if (EMAIL) {
+    for (const id of ['emailText','emailFoot']) {
+      const el = document.getElementById(id);
+      el.innerHTML = '';
+      const a = document.createElement('a'); a.href = 'mailto:' + EMAIL; a.textContent = EMAIL; el.appendChild(a);
+    }
+  }
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* Mobile menu */
+  const menuBtn = document.getElementById('menuBtn');
+  const links = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  links.addEventListener('click', e => {
+    if (e.target.closest('a')) { links.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
+  });
+
+  /* Highlight the nav tab for the section on screen */
+  const navA = [...links.querySelectorAll('a')];
+  const ids = navA.map(a => a.getAttribute('href').slice(1));
+  const spy = new IntersectionObserver(entries => {
+    for (const en of entries) if (en.isIntersecting) {
+      navA.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
+    }
+  }, {rootMargin: '-45% 0px -50% 0px'});
+  ids.forEach(id => { const s = document.getElementById(id); if (s) spy.observe(s); });
+
+  /* Service area map */
+  const map = document.getElementById('map');
+  const HOME = {lat:32.975, lon:-96.33};
+  const CITIES = [
+    ['Tyler',32.35,-95.30,'r',0],['Waco',31.55,-97.15,'l',0],
+    ['Houston',29.76,-95.37,'r',1],['Austin',30.27,-97.74,'l',1],['San Antonio',29.42,-98.49,'l',1],
+    ['Corpus Christi',27.80,-97.40,'r',0],['Shreveport',32.52,-93.75,'r',1],['Oklahoma City',35.47,-97.52,'l',1],
+    ['Tulsa',36.15,-95.99,'r',0],['Little Rock',34.75,-92.29,'r',1],['Lubbock',33.58,-101.86,'r',0],
+    ['Amarillo',35.22,-101.83,'r',0],['Wichita',37.69,-97.34,'r',0],['Memphis',35.15,-90.05,'l',0],
+    ['Jackson',32.30,-90.18,'l',0],['New Orleans',29.95,-90.07,'l',0],['Midland',32.00,-102.08,'r',0]
+  ];
+  const drawMap = () => {
+    const W = map.clientWidth, H = map.clientHeight;
+    if (!W || !H) return;
+    const cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 - 22;
+    const k = R / 520; // px per mile
+    const small = W < 420;
+    let g = '';
+    for (const mi of [100, 250, 500]) {
+      const r = mi * k;
+      g += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${mi === 500 ? 'rgba(245,197,24,.14)' : 'none'}" stroke="${mi === 500 ? '#B8862B' : '#CFC8B8'}" stroke-width="${mi === 500 ? 2 : 1}" ${mi === 500 ? '' : 'stroke-dasharray="4 4"'}/>`;
+      g += `<text x="${cx}" y="${cy - r + 16}" text-anchor="middle" fill="#8A8170">${mi} mi</text>`;
+    }
+    const cos = Math.cos(HOME.lat * Math.PI / 180);
+    for (const [n, la, lo, side, major] of CITIES) {
+      if (small && !major) continue;
+      const x = cx + (lo - HOME.lon) * cos * 69 * k;
+      const y = cy + (HOME.lat - la) * 69 * k;
+      g += `<circle cx="${x}" cy="${y}" r="3.5" fill="#141414"/>`;
+      g += `<text x="${side === 'r' ? x + 7 : x - 7}" y="${y + 4}" text-anchor="${side === 'r' ? 'start' : 'end'}">${n}</text>`;
+    }
+    g += `<circle cx="${cx}" cy="${cy}" r="9" fill="#F5C518" stroke="#141414" stroke-width="2.5"/>`;
+    g += `<text x="${cx}" y="${cy + 26}" text-anchor="middle" style="font-weight:700">Royse City</text>`;
+    map.innerHTML = g;
+  };
+  const mapRO = new ResizeObserver(drawMap);
+  mapRO.observe(map);
+
+  /* Contact form (Formspree) */
+  const form = document.getElementById('estForm');
+  const status = document.getElementById('f-status');
+  const btn = document.getElementById('f-submit');
+  form.action = FORMSPREE;
+  const show = (cls, msg) => { status.className = 'status show ' + cls; status.textContent = msg; };
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const bad = [...form.querySelectorAll('[required]')].find(el => !el.value.trim());
+    if (bad) { show('err', 'Please fill in your name, phone and city or ZIP.'); bad.focus(); return; }
+    const em = form.querySelector('#f-email');
+    if (em.value && !em.checkValidity()) { show('err', 'That email address doesn’t look right.'); em.focus(); return; }
+
+    if (FORMSPREE.includes('YOUR_FORM_ID')) {
+      show('warn', 'Preview only: the form isn’t connected yet, so nothing was sent. Please call 903-440-4403.');
+      return;
+    }
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      const res = await fetch(FORMSPREE, {method:'POST', body:new FormData(form), headers:{Accept:'application/json'}});
+      if (!res.ok) throw new Error(res.status);
+      form.reset();
+      show('ok', 'Thanks! Your request was sent. We’ll be in touch soon.');
+    } catch (err) {
+      show('err', 'Sorry, something went wrong sending your request. Please call 903-440-4403.');
+    } finally {
+      btn.disabled = false; btn.textContent = 'Request my free estimate';
+    }
+  });
+}
+</script>
+</body>
+</html>
